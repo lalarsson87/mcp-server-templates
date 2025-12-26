@@ -23,3 +23,17 @@ python server.py
 ## License
 
 MIT
+
+## Examples
+
+### 1. Basic Server (`python/server.py`)
+Minimal MCP server with a single tool.
+
+### 2. Resource Server (`python/examples/resource_server.py`)
+Server exposing configuration resources.
+
+## Patterns
+
+- **Tools**: Functions AI can call
+- **Resources**: Data AI can read
+- **Prompts**: Templates AI can use
