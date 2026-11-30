@@ -11,5 +11,5 @@ jobs:
       with:
         python-version: '3.11'
     - run: pip install -r python/requirements.txt
-    - run: pytest python/tests/
+    - run: python -m pytest python/tests/
     - run: ruff check python/
