@@ -44,5 +44,8 @@ Tests initialize a real stdio session and call the greeting tool, validate the
 resource, and check database filtering, limits and injection-shaped input.
 
 See the [official Python SDK](https://github.com/modelcontextprotocol/python-sdk)
-for protocol and deployment guidance. There is no license file in this repository;
-confirm licensing before redistributing these examples.
+for protocol and deployment guidance.
+
+## License
+
+MIT. The repository has no standalone license file.
