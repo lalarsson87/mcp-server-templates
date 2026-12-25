@@ -1,27 +1,15 @@
-"""MCP Server with Resources"""
-from mcp.server import Server
-from mcp.types import Resource, TextContent
+"""Expose a static example resource, without credentials or network access."""
 
-app = Server("resource-server")
+from mcp.server.fastmcp import FastMCP
 
-@app.resource("config://database")
-async def get_config() -> TextContent:
-    """Get database configuration"""
-    return TextContent(
-        type="text",
-        text="postgresql://localhost/mydb"
-    )
+app = FastMCP("resource-server")
 
-@app.list_resources()
-async def list_resources():
-    """List available resources"""
-    return [
-        Resource(
-            uri="config://database",
-            name="Database Config",
-            mimeType="text/plain",
-        )
-    ]
+
+@app.resource("config://database", mime_type="text/plain")
+def get_config() -> str:
+    """Return a placeholder database URL; never put real secrets in resources."""
+    return "postgresql://localhost/example"
+
 
 if __name__ == "__main__":
-    app.run()
+    app.run(transport="stdio")

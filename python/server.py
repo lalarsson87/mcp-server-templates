@@ -1,13 +1,15 @@
-"""Minimal MCP Server Example"""
-from mcp.server import Server
-from mcp.types import Tool, TextContent
+"""Small stdio MCP server using the Python SDK v1 FastMCP API."""
 
-app = Server("example-server")
+from mcp.server.fastmcp import FastMCP
+
+app = FastMCP("example-server")
+
 
 @app.tool()
-async def hello(name: str) -> TextContent:
-    """Say hello"""
-    return TextContent(type="text", text=f"Hello, {name}!")
+def hello(name: str) -> str:
+    """Return a greeting for the supplied name."""
+    return f"Hello, {name}!"
+
 
 if __name__ == "__main__":
-    app.run()
+    app.run(transport="stdio")
